@@ -7,7 +7,7 @@
   const COMMON_EN = {
     'nav.work': 'Work', 'nav.exp': 'Experience', 'nav.after': 'After hours', 'nav.contact': 'Contact',
     'back': 'Back', 'contact.copy': 'Copy email', 'contact.copied': 'Copied',
-    'cta.title': 'Let\'s talk.', 'cta.button': 'Write to me',
+    'cta.title': 'Let\'s talk.', 'cta.button': 'Write to me', 'cta.cv': 'Download CV',
     'greet': ['Good morning', 'Good afternoon', 'Good evening'],
     'light': 'light', 'temp': 'temp', 'lamp.hint': 'Move your cursor', 'lamp.hintTouch': 'Touch and drag',
     'footer.top': 'Back to top'
