@@ -198,7 +198,49 @@
     return el.querySelectorAll('.w');
   }
 
+  function portraitDepth() {
+    const fig = document.querySelector('.hub-hero .portrait figure');
+    if (!fig || reduce) return;
+    const bg = fig.querySelector('.ph-bg');
+    const subject = fig.querySelector('.ph-subject');
+    if (!bg || !subject) return;
+    const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    let pointerX = 0, pointerY = 0;
+    let curX = 0, curY = 0, curBX = 0, curBY = 0, raf = 0;
+    const tick = () => {
+      raf = 0;
+      const scrolled = clamp(window.scrollY / 420, 1);
+      const aimX = fine ? clamp(pointerX * 32, 16) : 0;
+      const aimY = clamp(scrolled * -16 + (fine ? pointerY * 20 : 0), 16);
+      const aimBX = fine ? clamp(pointerX * 12, 6) : 0;
+      const aimBY = clamp(scrolled * 6 + (fine ? pointerY * 8 : 0), 6);
+      curX += (aimX - curX) * 0.14;
+      curY += (aimY - curY) * 0.14;
+      curBX += (aimBX - curBX) * 0.14;
+      curBY += (aimBY - curBY) * 0.14;
+      subject.style.transform = 'translate3d(' + curX.toFixed(2) + 'px,' + curY.toFixed(2) + 'px,0)';
+      bg.style.transform = 'translate3d(' + curBX.toFixed(2) + 'px,' + curBY.toFixed(2) + 'px,0)';
+      if (Math.abs(aimX - curX) > 0.08 || Math.abs(aimY - curY) > 0.08 || Math.abs(aimBX - curBX) > 0.08 || Math.abs(aimBY - curBY) > 0.08) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    if (fine) {
+      fig.addEventListener('pointermove', e => {
+        const r = fig.getBoundingClientRect();
+        pointerX = (e.clientX - r.left) / r.width - 0.5;
+        pointerY = (e.clientY - r.top) / r.height - 0.5;
+        schedule();
+      });
+      fig.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; schedule(); });
+    }
+    schedule();
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
+    portraitDepth();
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       document.documentElement.classList.remove('has-motion');
       return;
@@ -224,7 +266,7 @@
       if (media) {
         // the first image is visible from the first frame (it is the LCP element); it only settles its zoom
         const img = media.querySelector('img, video');
-        if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1.1, duration: 1.2, ease: 'expo.out' }, 0);
+        if (img && !img.classList.contains('ph-subject')) tl.fromTo(img, { scale: 1.18 }, { scale: 1.1, duration: 1.2, ease: 'expo.out' }, 0);
       }
       tl.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: .6, stagger: 0.025 }, 0.05)
         .fromTo(intro.querySelectorAll('[data-intro]'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .5, stagger: 0.05 }, 0.2);
@@ -267,17 +309,10 @@
       // (smaller, rounder, darker) and the copy leaves faster. On desktop the photo also follows the pointer.
       const hub = document.querySelector('.hub-hero');
       if (hub) {
-        const fig = hub.querySelector('.portrait figure'), layer = hub.querySelector('.ph-inner'), shade = hub.querySelector('.ph-shade');
+        const shade = hub.querySelector('.ph-shade');
         const st = { trigger: hub, start: 'top top', end: 'bottom top', ...scrub };
-        gsap.fromTo(layer, { yPercent: -6 * k, scale: 1 + .15 * k }, { yPercent: 6 * k, scale: 1, ease: 'none', scrollTrigger: st });
-        gsap.fromTo(fig, { scale: 1, borderRadius: 6 }, { scale: 1 - .08 * k, borderRadius: 28, ease: 'none', scrollTrigger: st });
-        gsap.fromTo(shade, { opacity: 0 }, { opacity: .45, ease: 'none', scrollTrigger: st });
+        if (shade) gsap.fromTo(shade, { opacity: 0 }, { opacity: .28, ease: 'none', scrollTrigger: st });
         gsap.to('.hub-hero .hero-copy', { y: -90 * k, autoAlpha: .3, ease: 'none', scrollTrigger: st });
-        if (ctx.conditions.wide && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          const xTo = gsap.quickTo(layer, 'x', { duration: .9, ease: 'power3.out' }), yTo = gsap.quickTo(layer, 'y', { duration: .9, ease: 'power3.out' });
-          hub.addEventListener('pointermove', e => { const r = fig.getBoundingClientRect(); xTo(((e.clientX - r.left) / r.width - .5) * -22); yTo(((e.clientY - r.top) / r.height - .5) * -16); });
-          hub.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-        }
       }
 
       // Hero: copy sinks and dims, the portrait rises a little faster, the photo pans inside its frame.
