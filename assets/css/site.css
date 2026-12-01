@@ -604,27 +604,28 @@ h2.chapter-label { font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; t
   background: #a4a4a4 url('/assets/img/braian-bg.webp') center / cover no-repeat;
 }
 .hub-hero .ph-sign {
-  position: absolute; z-index: 1; left: 7.5%; width: 85%; top: 10%;
+  position: absolute; z-index: 1; left: 6%; width: 88%; top: 15%;
   height: auto; pointer-events: none;
 }
-.hub-hero .ph-sign-scribble { display: none; top: 16%; left: 6%; width: 88%; }
-html[data-sig="scribble"] .ph-sign-script { display: none; }
-html[data-sig="scribble"] .ph-sign-scribble { display: block; }
-.hub-hero .ph-sign-pen,
-.hub-hero .ph-sign-scribble path {
-  stroke-dasharray: 100; stroke-dashoffset: 100;
-  animation: sign-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hub-hero .ph-pen {
+  fill: none; stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: 100;
 }
-.hub-hero .ph-sign-pen { fill: none; stroke: #fff; }
-.hub-hero .ph-sign-scribble path {
-  fill: none; stroke: rgba(237, 236, 230, .7);
-  stroke-width: 14; stroke-linecap: round; stroke-linejoin: round;
+.hub-hero .ph-pen-name { animation: sign-name 1.05s linear forwards; }
+.hub-hero .ph-pen-line { animation: sign-line .42s linear 1.08s forwards; }
+@keyframes sign-name {
+  0% { stroke-dashoffset: 100; }
+  28% { stroke-dashoffset: 62; }
+  72% { stroke-dashoffset: 22; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes sign-line {
+  0% { stroke-dashoffset: 100; }
+  45% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hub-hero .ph-sign-pen,
-  .hub-hero .ph-sign-scribble path { animation: none; stroke-dashoffset: 0; }
+  .hub-hero .ph-pen { animation: none; stroke-dashoffset: 0; }
 }
-@keyframes sign-draw { to { stroke-dashoffset: 0; } }
 .hub-hero .portrait picture {
   position: absolute; z-index: 2; left: -2%; width: 104%; top: -16px; height: calc(100% + 24px);
   margin: 0; pointer-events: none;
@@ -634,9 +635,7 @@ html[data-sig="scribble"] .ph-sign-scribble { display: block; }
   object-fit: cover; object-position: 50% 46%;
 }
 @media (max-width: 720px) {
-  .hub-hero .ph-sign { top: 12%; left: 7%; width: 86%; }
-  .hub-hero .ph-sign-scribble { top: 16%; left: 6%; width: 88%; }
-  .hub-hero .ph-sign-scribble path { stroke-width: 16; }
+  .hub-hero .ph-sign { top: 16%; left: 6%; width: 88%; }
 }
 @media (max-width: 1024px) { .hub-hero .portrait figure { position: relative; } }
 
