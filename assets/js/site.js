@@ -199,7 +199,8 @@
   }
 
   function signatureDrift() {
-    const sign = document.querySelector('.hub-hero .ph-sign');
+    const variant = document.documentElement.dataset.sig || 'a';
+    const sign = document.querySelector('.hub-hero .ph-sign[data-variant="' + variant + '"]');
     if (!sign || reduce) return;
     const frame = sign.parentElement;
     let raf = 0;
