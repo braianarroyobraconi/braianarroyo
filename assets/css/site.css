@@ -556,7 +556,7 @@ h2.chapter-label { font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; t
   height: auto;
   overflow: visible;
   transform: none;
-  background: #a4a4a4;
+  background: transparent;
 }
 .logos { padding: 40px 0 0; }
 .logos .chapter-label { margin-bottom: 0; }
@@ -597,25 +597,65 @@ h2.chapter-label { font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; t
 }
 .door-exp .door-visual { aspect-ratio: auto; min-height: clamp(260px, 26vw, 300px); padding: 32px 0; }
 
-/* Hub portrait: the card shows the full 3:4 frame. The person sits a few pixels above it and can travel separately from the grey. */
+/* Hub portrait layers. The card is the full 3:4 photo. ?fx= picks a treatment; the cutout stays the real photo. */
 .hub-hero .ph-frame { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #a4a4a4; }
 .hub-hero .ph-bg {
   position: absolute; inset: -32px;
   background: #a4a4a4 url('/assets/img/braian-bg.webp') center / cover no-repeat;
-  transform: translate3d(0, 0, 0);
+}
+.hub-hero .ph-grain, .hub-hero .ph-vignette, .hub-hero .ph-type,
+.hub-hero .ph-dim, .hub-hero .ph-spot, .hub-hero .ph-rim { display: none; }
+.hub-hero .ph-grain {
+  position: absolute; inset: -30%;
+  background-image:
+    radial-gradient(rgba(0,0,0,.55) .6px, transparent .7px),
+    radial-gradient(rgba(255,255,255,.35) .6px, transparent .7px);
+  background-size: 2px 2px, 3px 3px;
+  background-position: 0 0, 1px 1px;
+  opacity: .38; mix-blend-mode: multiply; pointer-events: none;
+}
+.hub-hero .ph-vignette {
+  position: absolute; inset: -8%;
+  background: radial-gradient(ellipse at 50% 42%, transparent 36%, rgba(0,0,0,.55) 100%);
+  opacity: .8; pointer-events: none;
+}
+.hub-hero .ph-type {
+  position: absolute; inset: 0; z-index: 1; margin: 0;
+  display: grid; place-items: center;
+  font-size: clamp(84px, 12vw, 148px); font-weight: 500; letter-spacing: -0.06em; line-height: .8;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(237, 236, 230, .62);
+  white-space: nowrap; pointer-events: none; display: none;
+}
+.hub-hero .ph-dim { position: absolute; inset: 0; background: #0c0c0e; opacity: .88; pointer-events: none; }
+.hub-hero .ph-spot {
+  position: absolute; left: -35%; top: -35%; width: 170%; height: 170%;
+  background: radial-gradient(circle at 50% 50%, rgba(196,196,196,.96) 0%, rgba(176,176,176,.42) 18%, transparent 46%);
+  pointer-events: none;
+}
+.hub-hero .ph-rim {
+  position: absolute; inset: -20%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+  opacity: 0; pointer-events: none;
 }
 .hub-hero .portrait picture {
   position: absolute; z-index: 2; left: -2%; width: 104%; top: -16px; height: calc(100% + 24px);
-  margin: 0; pointer-events: none;
+  margin: 0; pointer-events: none; transform-origin: 50% 68%;
 }
 .hub-hero .ph-subject {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
   object-fit: cover; object-position: 50% 46%;
-  transform: translate3d(0, 0, 0);
 }
 .hub-hero .ph-shade { position: absolute; inset: 0; z-index: 1; background: #0b0b0c; opacity: 0; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) {
-  .hub-hero .ph-subject { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .28)); }
+html[data-fx="1"] .hub-hero .ph-grain,
+html[data-fx="1"] .hub-hero .ph-vignette { display: block; }
+html[data-fx="1"] .ph-subject { filter: drop-shadow(0 22px 18px rgba(0,0,0,.5)); }
+html[data-fx="2"] .hub-hero .ph-type { display: grid; }
+html[data-fx="3"] .hub-hero .ph-frame { background: #141416; }
+html[data-fx="3"] .hub-hero .ph-dim,
+html[data-fx="3"] .hub-hero .ph-spot,
+html[data-fx="3"] .hub-hero .ph-rim { display: block; }
+@media (max-width: 720px) {
+  html[data-fx="2"] .hub-hero .ph-type { font-size: 18vw; -webkit-text-stroke-width: 1px; }
 }
 @media (max-width: 1024px) { .hub-hero .portrait figure { position: relative; } }
 
