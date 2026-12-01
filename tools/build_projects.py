@@ -93,9 +93,9 @@ def page_html(p, d, body):
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>{html.escape(d['name'])} · Case study · Braian Arroyo Braconi</title>
+  <title>{html.escape(d['name'])} · Caso de estudio · Braian Arroyo Braconi</title>
   <meta name="description" content="{html.escape(d['description'])}"/>
-  <meta property="og:title" content="{html.escape(d['name'])} · Braian Arroyo Braconi"/>
+  <meta property="og:title" content="{html.escape(d['name'])} · Caso de estudio · Braian Arroyo Braconi"/>
   <meta property="og:description" content="{html.escape(d['description'])}"/>
   <meta property="og:type" content="article"/>
   <meta property="og:url" content="https://www.braianarroyo.com/projects/{p.slug}/"/>
@@ -148,7 +148,10 @@ def page_html(p, d, body):
     <section class="cta-band" aria-labelledby="cta-title">
       <div class="wrap">
         <h2 id="cta-title" data-i18n="cta.title">Hablemos.</h2>
-        <a class="btn btn-solid" href="mailto:braianarroyobraconi@gmail.com"><span data-i18n="cta.button">Escribime</span>{ARROW_UR}</a>
+        <div class="cta-actions">
+          <a class="btn btn-solid" href="mailto:braianarroyobraconi@gmail.com"><span data-i18n="cta.button">Escribime</span>{ARROW_UR}</a>
+          <a class="btn" href="/assets/cv/braian-arroyo-braconi-cv-es.pdf" download="braian-arroyo-braconi-cv-es.pdf"><span data-i18n="cta.cv">Descargar CV</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -170,6 +173,7 @@ def page_html(p, d, body):
   <script>
     window.I18N_EN = {{
       'next': 'Next project',
+      'cta.cv': 'Download CV',
       {en_js}
     }};
   </script>
@@ -282,7 +286,7 @@ def pegote():
          'A collection album, sticker trading between people as a path to a marketplace, and a live user counter built with an ESP32 and an e-ink display, which connects this project with the Living lamp.'),
     ]))
 
-    d = dict(name='Pegote', description='Case study: Pegote, a web game about stickers and collage, designed and built end to end.',
+    d = dict(name='Pegote', description='Caso de estudio: Pegote, un juego web de stickers y collage, diseñado y desarrollado de punta a punta.',
              label=('Proyecto propio · 2026', 'Side project · 2026'),
              lede=('Un juego web de stickers y collage: abrís sobres, despegás stickers y armás hojas, cuadernos e historias para compartir.',
                    'A web game about stickers and collage: open packs, peel stickers and make sheets, notebooks and stories to share.'),
@@ -341,7 +345,7 @@ def lamp():
              'I am testing the ESP32 with an e-ink display to show live data, such as how many people are playing Pegote at that moment.'),
         ])),
     ])
-    d = dict(name='Lámpara viva', description='Case study: Living lamp, an ESP32 lamp whose generative pattern reacts to ambient light and temperature.',
+    d = dict(name='Lámpara viva', description='Caso de estudio: Lámpara viva, una lámpara con ESP32 cuyo patrón generativo reacciona a la luz y la temperatura ambiente.',
              label=('Proyecto propio · 2026', 'Side project · 2026'),
              lede=('Una lámpara que reacciona a su entorno: la luz y la temperatura del ambiente controlan un patrón generativo.',
                    'A lamp that reacts to its surroundings: ambient light and temperature drive a generative pattern.'),
@@ -397,7 +401,7 @@ def monitor():
             (('Salida', 'Output'), ('Reporte semanal por marca', 'Weekly report per brand')),
         ])),
     ])
-    d = dict(name='Social Monitor', description='Case study: Social Monitor, an AI-assisted brand monitoring tool built with Next.js, Supabase and Claude.',
+    d = dict(name='Social Monitor', description='Caso de estudio: Social Monitor, una herramienta de monitoreo de marca asistida por IA, hecha con Next.js, Supabase y Claude.',
              label=('Proyecto propio · 2026', 'Side project · 2026'),
              lede=('Monitoreo de marca con IA: reúne lo que se publica sobre una marca en la web y lo convierte en un reporte semanal.',
                    'AI-assisted brand monitoring: it gathers what is published about a brand across the web and turns it into a weekly report.'),
@@ -447,7 +451,7 @@ def goals():
             (('Uso', 'Use'), ('Diario, personal', 'Daily, personal')),
         ])),
     ])
-    d = dict(name='WeeklyGoals', description='Case study: WeeklyGoals, a native macOS menu bar app for planning weekly goals day by day.',
+    d = dict(name='WeeklyGoals', description='Caso de estudio: WeeklyGoals, una app nativa de barra de menú de macOS para planificar la semana, día por día.',
              label=('Proyecto propio · 2026', 'Side project · 2026'),
              lede=('Una app nativa para la barra de menú de macOS para planificar objetivos semanales día por día.',
                    'A native macOS menu bar app for planning weekly goals day by day.'),

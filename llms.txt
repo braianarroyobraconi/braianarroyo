@@ -1,12 +1,16 @@
 # Braian Arroyo Braconi
 
-> UX Manager and design leader based in Córdoba, Argentina (GMT-3). 8+ years designing products and leading design teams at Mercado Libre, PedidosYa and NaranjaX, across e-commerce, logistics, delivery, insurtech and fintech. Focused on design team culture, craft, and bringing AI into the everyday design process.
+> UX Manager and design leader based in Córdoba, Argentina (GMT-3). Works remotely. 8+ years designing products and leading design teams at Mercado Libre, PedidosYa and NaranjaX, across e-commerce, logistics, delivery, insurtech and fintech. Focused on design team culture, craft, and bringing AI into the everyday design process. Works in Spanish and English. Has led 50+ people over his career.
 
-## Open to
+## Work setup
 
-Head of Design, Design Manager, or Design Director roles. Remote. Works in Spanish and English.
+Based in Córdoba, Argentina (GMT-3). Works remotely. Spanish and English.
+
+Design leadership at the scope of Head of Design, Design Manager or Design Director: design teams, design culture, Design Ops and applied AI.
 
 Contact: braianarroyobraconi@gmail.com · LinkedIn: https://www.linkedin.com/in/braianarroyobraconi
+CV (Spanish): https://www.braianarroyo.com/assets/cv/braian-arroyo-braconi-cv-es.pdf
+CV (English): https://www.braianarroyo.com/assets/cv/braian-arroyo-braconi-cv-en.pdf
 
 ## How he leads
 
@@ -17,10 +21,12 @@ Contact: braianarroyobraconi@gmail.com · LinkedIn: https://www.linkedin.com/in/
 
 ## Experience
 
-- **NaranjaX**, UX Manager (Dec 2024 to present). Leads the UX team at one of Argentina's largest fintechs, with millions of customers. Areas: Home, Growth and Customer Experience. Work includes the app home, in-app promotions, subscription plans, and AI-powered solutions for customer support.
-- **DesignCore**, Founder (Aug 2021 to present). A UX academy training designers across Latin America.
-- **PedidosYa**, UX Lead (Nov 2021 to 2024). Led multidisciplinary teams at one of the region's largest delivery platforms. Home team (app home redesign) and Check-in team (location, permissions and login).
+- **NaranjaX**, UX Manager (Dec 2024 to present). Leads a UX team of 16 people at one of Argentina's largest fintechs. Areas: Home, Growth and Customer Experience. Work includes the app home, in-app promotions, subscription plans, and an AI-powered help center for customer support, built with product and engineering so more people can resolve issues through self-service.
+- **DesignCore**, Co-founder (Aug 2020 to present). A UX academy training designers across Latin America.
+- **PedidosYa**, UX Manager (Nov 2021 to Dec 2024). Led a team of 10 people at one of the region's largest delivery platforms. Home team (app home redesign) and Check-in team (location, permissions and login).
 - **Mercado Libre**, UX Designer, then Sr. UX Designer (2018 to Nov 2021). Zero-to-one products: Mercado Envíos "Places" (shipping and pick-up at branch locations, live in production), a unified shipping label that merged the label formats of 50 carriers into one to avoid relabeling and cut operating costs and time (live in production), and Mercado Pago's insurance products from their first version (Insurtech).
+- **Maria Bandit**, UX Designer (Jan 2018 to Sep 2018), Los Angeles. Interface design for agency clients including GitHub, Adidas and Tommy Hilfiger. (Dates and description from his public LinkedIn.)
+- **Etiqueta Creativa**, Founder (Oct 2016 to Oct 2018), Córdoba. A design studio covering work from early ideas through to the finished product. (Dates and description from his public LinkedIn.)
 
 ## Education
 
@@ -49,4 +55,4 @@ Industrial Design, Universidad Nacional de Córdoba (UNC), Argentina.
 
 ## Resumen en español
 
-Braian Arroyo Braconi es UX Manager y líder de diseño en Córdoba, Argentina, con más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Trabaja sobre la cultura de los equipos de diseño, el oficio y la IA aplicada al proceso. Busca roles de Head of Design, Design Manager o Design Director, en remoto. Contacto: braianarroyobraconi@gmail.com.
+Braian Arroyo Braconi es UX Manager y líder de diseño en Córdoba, Argentina (GMT-3), y trabaja en remoto. Más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Trabaja sobre la cultura de los equipos de diseño, el oficio y la IA aplicada al proceso, en el alcance de un Head of Design, Design Manager o Design Director. Lidera un equipo de 16 personas en NaranjaX; fue UX Manager de un equipo de 10 en PedidosYa; a lo largo de su carrera lideró a más de 50 personas. Contacto: braianarroyobraconi@gmail.com.

@@ -24,18 +24,44 @@ PAGES = ['/', '/experience/', '/after-hours/', '/projects/pegote/', '/projects/l
 
 HEAD = {  # per-language title and description for pages whose head is not already right
     '/': {
-        'es': ('Braian Arroyo Braconi · UX Manager y líder de diseño',
-               'UX Manager en NaranjaX con más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Cultura de diseño, oficio e IA aplicada al proceso de diseño. Córdoba, Argentina.'),
+        'es': ('Braian Arroyo Braconi · UX Manager y Design Leader',
+               'UX Manager y Design Leader en NaranjaX. Liderazgo de equipos de diseño, cultura de diseño, Design Ops e IA aplicada. Más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Córdoba, Argentina · GMT-3 · remoto · ES/EN.'),
         'en': ('Braian Arroyo Braconi · UX Manager and Design Leader',
-               'UX Manager at NaranjaX with 8+ years at Mercado Libre, PedidosYa and NaranjaX. Design culture, craft and AI in the design process. Based in Córdoba, Argentina.'),
+               'UX Manager and Design Leader at NaranjaX. Design leadership, design teams, design culture, Design Ops and applied AI. 8+ years at Mercado Libre, PedidosYa and NaranjaX. Córdoba, Argentina · GMT-3 · remote · ES/EN.'),
     },
     '/experience/': {
-        'es': ('Experiencia · Braian Arroyo Braconi', 'Cómo lidera Braian Arroyo Braconi y dónde trabajó: NaranjaX, DesignCore, PedidosYa y Mercado Libre. Proyectos por empresa y charlas.'),
-        'en': ('Experience · Braian Arroyo Braconi', 'How Braian Arroyo Braconi leads and where he has worked: NaranjaX, DesignCore, PedidosYa and Mercado Libre. Projects by company and talks.'),
+        'es': ('Experiencia y liderazgo de diseño · UX Manager · Braian Arroyo Braconi',
+               'Cómo lidera Braian Arroyo Braconi, UX Manager y Design Leader: equipos de diseño, cultura, Design Ops e IA aplicada. NaranjaX, PedidosYa, Mercado Libre y DesignCore. Córdoba, Argentina · remoto.'),
+        'en': ('Experience and design leadership · UX Manager · Braian Arroyo Braconi',
+               'How Braian Arroyo Braconi leads as UX Manager and Design Leader: design teams, culture, Design Ops and applied AI. NaranjaX, PedidosYa, Mercado Libre and DesignCore. Córdoba, Argentina · remote.'),
     },
     '/after-hours/': {
         'es': ('After hours · Braian Arroyo Braconi', 'Proyectos propios, micro-interacciones y shaders de Braian Arroyo Braconi. Todo funciona en vivo.'),
         'en': ('After hours · Braian Arroyo Braconi', 'Side projects, coded micro-interactions and shaders by Braian Arroyo Braconi. Everything runs live.'),
+    },
+    '/projects/pegote/': {
+        'es': ('Pegote · Caso de estudio · Braian Arroyo Braconi',
+               'Caso de estudio: Pegote, un juego web de stickers y collage, diseñado y desarrollado de punta a punta.'),
+        'en': ('Pegote · Case study · Braian Arroyo Braconi',
+               'Case study: Pegote, a web game about stickers and collage, designed and built end to end.'),
+    },
+    '/projects/living-lamp/': {
+        'es': ('Lámpara viva · Caso de estudio · Braian Arroyo Braconi',
+               'Caso de estudio: Lámpara viva, una lámpara con ESP32 cuyo patrón generativo reacciona a la luz y la temperatura ambiente.'),
+        'en': ('Lámpara viva · Case study · Braian Arroyo Braconi',
+               'Case study: Living lamp, an ESP32 lamp whose generative pattern reacts to ambient light and temperature.'),
+    },
+    '/projects/social-monitor/': {
+        'es': ('Social Monitor · Caso de estudio · Braian Arroyo Braconi',
+               'Caso de estudio: Social Monitor, una herramienta de monitoreo de marca asistida por IA, hecha con Next.js, Supabase y Claude.'),
+        'en': ('Social Monitor · Case study · Braian Arroyo Braconi',
+               'Case study: Social Monitor, an AI-assisted brand monitoring tool built with Next.js, Supabase and Claude.'),
+    },
+    '/projects/weeklygoals/': {
+        'es': ('WeeklyGoals · Caso de estudio · Braian Arroyo Braconi',
+               'Caso de estudio: WeeklyGoals, una app nativa de barra de menú de macOS para planificar la semana, día por día.'),
+        'en': ('WeeklyGoals · Case study · Braian Arroyo Braconi',
+               'Case study: WeeklyGoals, a native macOS menu bar app for planning weekly goals day by day.'),
     },
 }
 
@@ -46,8 +72,8 @@ PERSON = {
     'givenName': 'Braian', 'familyName': 'Arroyo Braconi',
     'jobTitle': 'UX Manager',
     'description': {
-        'es': 'UX Manager y líder de diseño con más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Trabaja sobre la cultura de los equipos de diseño, el oficio y la IA aplicada al proceso de diseño.',
-        'en': 'UX Manager and design leader with 8+ years at Mercado Libre, PedidosYa and NaranjaX. Focused on design team culture, craft, and AI in the design process.',
+        'es': 'UX Manager y Design Leader con más de 8 años en Mercado Libre, PedidosYa y NaranjaX. Trabaja sobre liderazgo de equipos de diseño, cultura de diseño, Design Ops y la IA aplicada al proceso. Córdoba, Argentina, en remoto. Español e inglés.',
+        'en': 'UX Manager and Design Leader with 8+ years at Mercado Libre, PedidosYa and NaranjaX. Focused on design leadership, design team culture, Design Ops, and AI in the design process. Based in Córdoba, Argentina, working remotely. Spanish and English.',
     },
     'worksFor': {'@type': 'Organization', 'name': 'NaranjaX', 'url': 'https://www.naranjax.com'},
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Universidad Nacional de Córdoba'},
@@ -55,7 +81,8 @@ PERSON = {
         {'@type': 'Occupation', 'name': 'UX Manager', 'occupationLocation': {'@type': 'Country', 'name': 'Argentina'}},
     ],
     'knowsAbout': ['Design leadership', 'UX management', 'Design team culture', 'Product design', 'User experience design',
-                   'Design systems', 'AI in the design process', 'Fintech', 'E-commerce', 'Logistics', 'Insurtech', 'Hiring and growing design teams'],
+                   'Design systems', 'AI in the design process', 'Fintech', 'E-commerce', 'Logistics', 'Insurtech', 'Hiring and growing design teams',
+                   'Head of Design', 'Design Manager', 'Design Director', 'Design Ops', 'Product Design Lead'],
     'knowsLanguage': ['es', 'en'],
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Córdoba', 'addressCountry': 'AR'},
     'email': 'mailto:braianarroyobraconi@gmail.com',
@@ -144,6 +171,30 @@ def set_head(page_html, url, lang):
         page_html = re.sub(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{html.escape(desc, quote=True)}"/>', page_html, count=1)
         page_html = re.sub(r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{html.escape(title, quote=True)}"/>', page_html, count=1)
         page_html = re.sub(r'<meta property="og:description" content="[^"]*"/>', f'<meta property="og:description" content="{html.escape(desc, quote=True)}"/>', page_html, count=1)
+    page_html = re.sub(r'\n  <link rel="(?:icon|apple-touch-icon)"[^>]*>', '', page_html)
+    page_html = re.sub(r'\n  <meta property="og:image(?::\w+)?" content="[^"]*"/>', '', page_html)
+    page_html = re.sub(r'\n  <meta name="twitter:[^"]+" content="[^"]*"/>', '', page_html)
+    favicons = (
+        '  <link rel="icon" href="/favicon.ico" sizes="any"/>\n'
+        '  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>\n'
+        '  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>\n'
+    )
+    page_html = page_html.replace('  <meta name="color-scheme" content="dark"/>\n', '  <meta name="color-scheme" content="dark"/>\n' + favicons, 1)
+    og_title = re.search(r'<meta property="og:title" content="([^"]*)"/>', page_html).group(1)
+    og_desc = re.search(r'<meta property="og:description" content="([^"]*)"/>', page_html).group(1)
+    alt = 'Braian Arroyo Braconi · UX Manager · Design Leader'
+    social = (
+        f'  <meta property="og:image" content="{SITE}/assets/img/og-image.jpg"/>\n'
+        '  <meta property="og:image:width" content="1200"/>\n'
+        '  <meta property="og:image:height" content="630"/>\n'
+        f'  <meta property="og:image:alt" content="{html.escape(alt, quote=True)}"/>\n'
+        '  <meta name="twitter:card" content="summary_large_image"/>\n'
+        f'  <meta name="twitter:title" content="{og_title}"/>\n'
+        f'  <meta name="twitter:description" content="{og_desc}"/>\n'
+        f'  <meta name="twitter:image" content="{SITE}/assets/img/og-image.jpg"/>\n'
+    )
+    og_url = re.search(r'  <meta property="og:url" content="[^"]*"/>\n', page_html).group(0)
+    page_html = page_html.replace(og_url, og_url + social, 1)
     return page_html
 
 
@@ -193,6 +244,7 @@ def main():
         es_out = inline_css(json_ld(url, 'es', set_head(es, url, 'es')))
         write(src, es_out)
         en_html = localize_links(translate(es, en))
+        en_html = en_html.replace('braian-arroyo-braconi-cv-es.pdf', 'braian-arroyo-braconi-cv-en.pdf')
         en_html = inline_css(json_ld(url, 'en', set_head(en_html, url, 'en')))
         write('en/' + src, en_html)
         urls.append(url)
@@ -206,6 +258,8 @@ def main():
     <loc>{loc}</loc>
     <xhtml:link rel="alternate" hreflang="es" href="{SITE + url}"/>
     <xhtml:link rel="alternate" hreflang="en" href="{SITE + '/en' + url}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + '/en' + url}"/>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>''')
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(items) + '\n</urlset>\n')
