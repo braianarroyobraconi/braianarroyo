@@ -198,81 +198,25 @@
     return el.querySelectorAll('.w');
   }
 
-  function portraitFx() {
-    const fig = document.querySelector('.hub-hero .portrait figure');
-    if (!fig || reduce) return;
-    const fx = document.documentElement.dataset.fx || '1';
-    const frame = fig.querySelector('.ph-frame');
-    const grain = fig.querySelector('.ph-grain');
-    const vignette = fig.querySelector('.ph-vignette');
-    const word = fig.querySelector('.ph-type');
-    const spot = fig.querySelector('.ph-spot');
-    const rim = fig.querySelector('.ph-rim');
-    const picture = fig.querySelector('picture');
-    const subject = fig.querySelector('.ph-subject');
-    if (!frame) return;
-    const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches;
-    const narrow = () => matchMedia('(max-width: 720px)').matches;
-    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
-    const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-    let pointerX = 0, pointerY = 0, width = 520, height = 690, raf = 0;
-    const measure = () => { const r = frame.getBoundingClientRect(); width = r.width || width; height = r.height || height; };
-    measure();
-    const started = performance.now();
-    const tick = now => {
-      raf = requestAnimationFrame(tick);
-      const scroll = clamp(window.scrollY / 520, 1);
-      const phone = narrow();
-      if (fx === '1') {
-        const intro = ease((now - started) / (phone ? 900 : 1200));
-        const top = (phone ? 32 : 42) * intro + scroll * (phone ? 3 : 6);
-        const side = (phone ? 5 : 8) * intro;
-        const bottom = (phone ? 4 : 6) * intro;
-        frame.style.clipPath = 'inset(' + top.toFixed(2) + '% ' + side.toFixed(2) + '% ' + bottom.toFixed(2) + '% ' + side.toFixed(2) + '% round 6px)';
-        if (grain) grain.style.transform = 'translate3d(' + (scroll * 16 + Math.sin(now / 1600) * (phone ? 0 : 8)).toFixed(2) + 'px,' + (Math.cos(now / 1900) * (phone ? 0 : 6)).toFixed(2) + 'px,0)';
-        if (vignette) vignette.style.transform = 'translate3d(' + (-scroll * 12).toFixed(2) + 'px,' + (scroll * 10 + Math.sin(now / 2200) * 4).toFixed(2) + 'px,0)';
-        return;
-      }
-      if (fx === '2' && word) {
-        const sway = phone ? Math.sin(now / 2200) * width * 0.12 : 0;
-        const x = (scroll - 0.2) * width * (phone ? 0.35 : 0.62) + sway;
-        word.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-        return;
-      }
-      if (fx === '3') {
-        let px = pointerX, py = pointerY;
-        if (!fine || phone) {
-          const t = now / 1000;
-          px = Math.sin(t * 0.65) * 0.4;
-          py = Math.cos(t * 0.48) * 0.26;
-        }
-        const maxTilt = phone ? 3 : 4.5;
-        const rotY = clamp(px * 12, maxTilt);
-        const rotX = clamp(-py * 10, maxTilt);
-        if (picture) picture.style.transform = 'perspective(900px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
-        if (spot) spot.style.transform = 'translate3d(' + (px * width * 0.42).toFixed(2) + 'px,' + (py * height * 0.42).toFixed(2) + 'px,0)';
-        if (rim) {
-          rim.style.opacity = (0.18 + Math.min(0.45, Math.hypot(px, py))).toFixed(3);
-          rim.style.transform = 'translate3d(' + (-px * 28).toFixed(2) + 'px,' + (-py * 18).toFixed(2) + 'px,0) rotate(' + (px * 14).toFixed(2) + 'deg)';
-        }
-        if (subject) subject.style.filter = 'drop-shadow(' + (-px * 10).toFixed(1) + 'px ' + (-py * 8).toFixed(1) + 'px 6px rgba(255,255,255,.32)) drop-shadow(' + (px * 8).toFixed(1) + 'px ' + (py * 6 + 6).toFixed(1) + 'px 14px rgba(0,0,0,.4))';
-      }
+  function signatureDrift() {
+    const sign = document.querySelector('.hub-hero .ph-sign');
+    if (!sign || reduce) return;
+    const frame = sign.parentElement;
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const w = frame.getBoundingClientRect().width || 520;
+      const scroll = Math.max(0, Math.min(1, window.scrollY / 640));
+      const phone = matchMedia('(max-width: 720px)').matches;
+      const x = (scroll - 0.08) * w * (phone ? 0.16 : 0.28);
+      sign.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-    window.addEventListener('resize', measure);
-    if (fx === '3' && fine) {
-      fig.addEventListener('pointermove', e => {
-        const r = frame.getBoundingClientRect();
-        pointerX = clamp((e.clientX - r.left) / (r.width || 1) - 0.5, 0.5) * 2;
-        pointerY = clamp((e.clientY - r.top) / (r.height || 1) - 0.5, 0.5) * 2;
-      });
-      fig.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
-    }
     raf = requestAnimationFrame(tick);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    portraitFx();
+    signatureDrift();
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       document.documentElement.classList.remove('has-motion');
       return;
