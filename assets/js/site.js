@@ -208,7 +208,7 @@
       const w = frame.getBoundingClientRect().width || 520;
       const scroll = Math.max(0, Math.min(1, window.scrollY / 640));
       const phone = matchMedia('(max-width: 720px)').matches;
-      const x = (scroll - 0.08) * w * (phone ? 0.16 : 0.28);
+      const x = (scroll - 0.2) * w * (phone ? 0.05 : 0.07);
       sign.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });

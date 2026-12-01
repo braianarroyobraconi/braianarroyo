@@ -604,19 +604,15 @@ h2.chapter-label { font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; t
   background: #a4a4a4 url('/assets/img/braian-bg.webp') center / cover no-repeat;
 }
 .hub-hero .ph-sign {
-  position: absolute; z-index: 1; left: -4%; width: 112%; top: 18%;
-  height: auto; overflow: visible; pointer-events: none;
+  position: absolute; z-index: 1; left: 8%; width: 84%; top: 34%;
+  height: auto; pointer-events: none;
 }
-.hub-hero .ph-sign path {
-  fill: none; stroke: rgba(237, 236, 230, .7);
-  stroke-width: 14; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 100; stroke-dashoffset: 0;
+.hub-hero .ph-sign-pen {
+  fill: none; stroke: #fff; stroke-dasharray: 100; stroke-dashoffset: 100;
+  animation: sign-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hub-hero .ph-sign path {
-    stroke-dashoffset: 100;
-    animation: sign-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .hub-hero .ph-sign-pen { animation: none; stroke-dashoffset: 0; }
 }
 @keyframes sign-draw { to { stroke-dashoffset: 0; } }
 .hub-hero .portrait picture {
@@ -628,8 +624,7 @@ h2.chapter-label { font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; t
   object-fit: cover; object-position: 50% 46%;
 }
 @media (max-width: 720px) {
-  .hub-hero .ph-sign { top: 22%; width: 118%; left: -8%; }
-  .hub-hero .ph-sign path { stroke-width: 16; }
+  .hub-hero .ph-sign { top: 36%; left: 8%; width: 84%; }
 }
 @media (max-width: 1024px) { .hub-hero .portrait figure { position: relative; } }
 
